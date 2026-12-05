@@ -1,0 +1,31 @@
+========================================================
+  RYDE INDIA - Self-Drive & Chauffeur Car Rental Portal
+  Author  : Mohit Manik Bhatt
+  License : MIT License (Copyright (c) 2026 Mohit Manik Bhatt)
+========================================================
+
+SETUP INSTRUCTIONS (XAMPP / WAMP / LAMP):
+1. Copy the `carrental` folder into your web server root (e.g., `C:\xampp\htdocs\carrental`).
+2. Start Apache and MySQL in XAMPP Control Panel.
+3. Open phpMyAdmin (http://localhost/phpmyadmin), create a database named `carrental`.
+4. Import `carrental/sqlfile/carrental.sql` into the `carrental` database.
+   (Note: The application also includes an automatic schema migration helper in `includes/helpers.php`.)
+5. Visit http://localhost/carrental/ in your browser.
+
+DEMO CREDENTIALS:
+- Customer Login:
+  Email    : test@gmail.com
+  Password : Test@12345
+
+- Admin Console (http://localhost/carrental/admin/):
+  Username : admin
+  Password : Test@12345
+
+KEY FEATURES INCLUDED:
+- 13 Indian Cars across 7 Indian brands (Maruti Suzuki, Tata Motors, Mahindra, Hyundai, Toyota, Kia, Honda) with INR (₹) pricing
+- City hub filtering (Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, Goa, Jaipur, Chandigarh, Kochi)
+- Self-Drive & Chauffeur-Driven fare calculator with 7+/15+ day discounts and 5% GST breakdown
+- Overlap conflict prevention for booking dates
+- Printable GST Tax Invoice (`booking-invoice.php`)
+- Driving License KYC profile fields & modern password hashing (auto-upgraded on login)
+- Admin Operations Dashboard with Chart.js analytics, revenue tracking (₹), and fleet management

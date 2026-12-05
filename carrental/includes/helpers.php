@@ -1,0 +1,236 @@
+<?php
+/**
+ * Shared helpers for Ryde India Car Rental Portal.
+ */
+
+if (!function_exists('e')) {
+    function e($value)
+    {
+        return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+    }
+}
+
+if (!function_exists('formatINR')) {
+    /**
+     * Format a numeric amount using Indian Rupee grouping (e.g., 1,25,000).
+     */
+    function formatINR($amount, $withSymbol = true)
+    {
+        $num = (int)round((float)$amount);
+        $negative = $num < 0;
+        $num = abs($num);
+        $str = (string)$num;
+        if (strlen($str) > 3) {
+            $lastThree = substr($str, -3);
+            $restUnits = substr($str, 0, -3);
+            $restUnits = preg_replace('/\B(?=(\d{2})+(?!\d))/', ',', $restUnits);
+            $formatted = $restUnits . ',' . $lastThree;
+        } else {
+            $formatted = $str;
+        }
+        return ($negative ? '-' : '') . ($withSymbol ? '₹' : '') . $formatted;
+    }
+}
+
+if (!function_exists('indianCities')) {
+    function indianCities()
+    {
+        return array(
+            'Bengaluru',
+            'Mumbai',
+            'Delhi NCR',
+            'Hyderabad',
+            'Pune',
+            'Chennai',
+            'Goa',
+            'Jaipur',
+            'Chandigarh',
+            'Kochi'
+        );
+    }
+}
+
+if (!function_exists('vehicleBodyTypes')) {
+    function vehicleBodyTypes()
+    {
+        return array('Hatchback', 'Sedan', 'SUV', 'MPV', 'Electric');
+    }
+}
+
+if (!function_exists('vehicleTransmissions')) {
+    function vehicleTransmissions()
+    {
+        return array('Manual', 'Automatic', 'AMT', 'CVT', 'e-CVT', 'DCT');
+    }
+}
+
+if (!function_exists('parseDateSafe')) {
+    /**
+     * Parses Y-m-d or d/m/Y dates into DateTimeImmutable or returns null.
+     */
+    function parseDateSafe($dateStr)
+    {
+        $dateStr = trim((string)$dateStr);
+        if ($dateStr === '') {
+            return null;
+        }
+        foreach (array('Y-m-d', 'd/m/Y', 'd-m-Y') as $fmt) {
+            $dt = DateTimeImmutable::createFromFormat('!' . $fmt, $dateStr);
+            if ($dt && $dt->format($fmt) === $dateStr) {
+                return $dt;
+            }
+        }
+        return null;
+    }
+}
+
+if (!function_exists('calculateBookingFare')) {
+    /**
+     * Computes itemized Indian car rental fare including duration discounts & 5% GST.
+     */
+    function calculateBookingFare($dailyRate, $days, $rentalType = 'Self-Drive', $securityDeposit = 3000)
+    {
+        $days = max(1, (int)$days);
+        $dailyRate = max(0, (int)$dailyRate);
+        $baseAmount = $dailyRate * $days;
+
+        $discountRate = 0;
+        if ($days >= 15) {
+            $discountRate = 0.15;
+        } elseif ($days >= 7) {
+            $discountRate = 0.10;
+        }
+        $discountAmount = (int)round($baseAmount * $discountRate);
+
+        $chauffeurFee = ($rentalType === 'Chauffeur-Driven') ? (800 * $days) : 0;
+        $subtotal = ($baseAmount - $discountAmount) + $chauffeurFee;
+        $gstAmount = (int)round($subtotal * 0.05); // 5% GST on motor cab / self-drive rental
+        $totalAmount = $subtotal + $gstAmount;
+        $deposit = ($rentalType === 'Chauffeur-Driven') ? 0 : max(0, (int)$securityDeposit);
+
+        return array(
+            'days' => $days,
+            'daily_rate' => $dailyRate,
+            'base_amount' => $baseAmount,
+            'discount_rate' => (int)($discountRate * 100),
+            'discount_amount' => $discountAmount,
+            'chauffeur_fee' => $chauffeurFee,
+            'subtotal' => $subtotal,
+            'gst_amount' => $gstAmount,
+            'total_amount' => $totalAmount,
+            'security_deposit' => $deposit,
+        );
+    }
+}
+
+if (!function_exists('verifyPasswordAndUpgrade')) {
+    /**
+     * Supports modern password_hash() and legacy MD5 hashes, upgrading MD5 on login.
+     */
+    function verifyPasswordAndUpgrade(PDO $dbh, $table, $idCol, $idVal, $plainPassword, $storedHash)
+    {
+        if (password_verify($plainPassword, $storedHash)) {
+            if (password_needs_rehash($storedHash, PASSWORD_DEFAULT)) {
+                $newHash = password_hash($plainPassword, PASSWORD_DEFAULT);
+                $stmt = $dbh->prepare("UPDATE {$table} SET Password = :pwd WHERE {$idCol} = :id");
+                $stmt->execute(array(':pwd' => $newHash, ':id' => $idVal));
+            }
+            return true;
+        }
+
+        if (strlen($storedHash) === 32 && ctype_xdigit($storedHash) && hash_equals(strtolower($storedHash), md5($plainPassword))) {
+            $newHash = password_hash($plainPassword, PASSWORD_DEFAULT);
+            $stmt = $dbh->prepare("UPDATE {$table} SET Password = :pwd WHERE {$idCol} = :id");
+            $stmt->execute(array(':pwd' => $newHash, ':id' => $idVal));
+            return true;
+        }
+
+        return false;
+    }
+}
+
+if (!function_exists('csrfToken')) {
+    function csrfToken()
+    {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            if (empty($_SESSION['csrf_token'])) {
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(24));
+            }
+            return $_SESSION['csrf_token'];
+        }
+        return '';
+    }
+}
+
+if (!function_exists('verifyCsrf')) {
+    function verifyCsrf($token)
+    {
+        if (session_status() !== PHP_SESSION_ACTIVE || empty($_SESSION['csrf_token'])) {
+            return false;
+        }
+        return is_string($token) && hash_equals($_SESSION['csrf_token'], $token);
+    }
+}
+
+if (!function_exists('ensureRydeSchema')) {
+    /**
+     * Safely upgrades legacy carrental tables with modern Indian car rental columns.
+     */
+    function ensureRydeSchema(PDO $dbh)
+    {
+        static $checked = false;
+        if ($checked) {
+            return;
+        }
+        $checked = true;
+
+        try {
+            $colCheck = $dbh->query("SHOW COLUMNS FROM tblvehicles LIKE 'BodyType'");
+            if ($colCheck && $colCheck->rowCount() === 0) {
+                $dbh->exec("ALTER TABLE tblvehicles
+                    ADD COLUMN BodyType varchar(50) DEFAULT 'SUV' AFTER SeatingCapacity,
+                    ADD COLUMN Transmission varchar(30) DEFAULT 'Manual' AFTER BodyType,
+                    ADD COLUMN Mileage varchar(40) DEFAULT '18.0 km/l' AFTER Transmission,
+                    ADD COLUMN City varchar(80) DEFAULT 'Bengaluru' AFTER Mileage,
+                    ADD COLUMN SecurityDeposit int(11) DEFAULT 3000 AFTER City,
+                    ADD COLUMN FreeKmsPerDay int(11) DEFAULT 250 AFTER SecurityDeposit,
+                    ADD COLUMN ExtraKmRate int(11) DEFAULT 12 AFTER FreeKmsPerDay,
+                    ADD COLUMN RegistrationNo varchar(30) DEFAULT NULL AFTER ExtraKmRate,
+                    ADD COLUMN IsFeatured tinyint(1) DEFAULT 0 AFTER RegistrationNo");
+            }
+
+            $bookingCheck = $dbh->query("SHOW COLUMNS FROM tblbooking LIKE 'BookingNumber'");
+            if ($bookingCheck && $bookingCheck->rowCount() === 0) {
+                $dbh->exec("ALTER TABLE tblbooking
+                    ADD COLUMN BookingNumber varchar(30) DEFAULT NULL AFTER id,
+                    ADD COLUMN PickupLocation varchar(120) DEFAULT 'Bengaluru' AFTER ToDate,
+                    ADD COLUMN RentalType varchar(30) DEFAULT 'Self-Drive' AFTER PickupLocation,
+                    ADD COLUMN TotalDays int(11) DEFAULT 1 AFTER RentalType,
+                    ADD COLUMN TotalAmount int(11) DEFAULT 0 AFTER TotalDays,
+                    ADD COLUMN GSTAmount int(11) DEFAULT 0 AFTER TotalAmount,
+                    ADD COLUMN SecurityDeposit int(11) DEFAULT 0 AFTER GSTAmount,
+                    ADD COLUMN PaymentStatus varchar(30) DEFAULT 'Pay at Pickup' AFTER SecurityDeposit");
+            }
+
+            $userCheck = $dbh->query("SHOW COLUMNS FROM tblusers LIKE 'DrivingLicenseNo'");
+            if ($userCheck && $userCheck->rowCount() === 0) {
+                $dbh->exec("ALTER TABLE tblusers
+                    ADD COLUMN DrivingLicenseNo varchar(40) DEFAULT NULL AFTER Country,
+                    ADD COLUMN State varchar(80) DEFAULT NULL AFTER City");
+            }
+        } catch (Exception $ex) {
+            // Silently ignore if tables don't exist yet before SQL import
+        }
+    }
+}
+
+if (!function_exists('getVehicleImagePath')) {
+    function getVehicleImagePath($filename, $prefix = 'admin/img/vehicleimages/')
+    {
+        $filename = trim((string)$filename);
+        if ($filename === '') {
+            return 'assets/images/car_755x430.png';
+        }
+        return $prefix . $filename;
+    }
+}

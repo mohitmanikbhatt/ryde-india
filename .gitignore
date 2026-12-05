@@ -1,0 +1,15 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Logs & Environment
+*.log
+.env
+.env.local
+
+# Temporary / Upload backups
+carrental/admin/img/vehicleimages/*.tmp

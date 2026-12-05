@@ -1,0 +1,1279 @@
+/* ==========================================================================
+   Ryde India - Masterpiece Visual & Motion Design System
+   Cleanly enhances Bootstrap 3 + legacy CarForYou base styles
+   ========================================================================== */
+
+:root {
+  --ryde-navy: #0b1120;
+  --ryde-navy-2: #1e293b;
+  --ryde-accent: #e11d48;
+  --ryde-accent-2: #f97316;
+  --ryde-accent-dark: #be123c;
+  --ryde-emerald: #059669;
+  --ryde-amber: #d97706;
+  --ryde-bg: #f8fafc;
+  --ryde-surface: #ffffff;
+  --ryde-border: #e2e8f0;
+  --ryde-text: #1e293b;
+  --ryde-muted: #64748b;
+  --ryde-radius: 16px;
+  --ryde-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.10);
+  --ryde-shadow-hover: 0 24px 50px -12px rgba(15, 23, 42, 0.22);
+  --ryde-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ryde-text);
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', 'Lato', sans-serif;
+  color: var(--ryde-navy);
+  letter-spacing: -0.025em;
+}
+
+/* Scroll Progress Bar */
+#ryde-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ryde-accent), var(--ryde-accent-2), #fbbf24);
+  z-index: 9999;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 10px rgba(225, 29, 72, 0.6);
+}
+
+/* Header & Brand */
+.default-header {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ryde-border);
+  padding: 12px 0;
+}
+
+.ryde-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none !important;
+  transition: transform 0.25s var(--ryde-ease);
+}
+
+.ryde-brand-link:hover {
+  transform: translateY(-1px);
+}
+
+.ryde-brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--ryde-accent), var(--ryde-accent-2));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 8px 20px rgba(225, 29, 72, 0.30);
+  position: relative;
+  overflow: hidden;
+}
+
+.ryde-brand-mark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.65s var(--ryde-ease);
+}
+
+.ryde-brand-link:hover .ryde-brand-mark::after {
+  transform: translateX(100%);
+}
+
+.ryde-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.ryde-brand-name {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--ryde-navy);
+  letter-spacing: -0.03em;
+}
+
+.ryde-brand-name span {
+  background: linear-gradient(135deg, var(--ryde-accent), var(--ryde-accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.ryde-brand-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ryde-muted);
+}
+
+.header_widgets p.uppercase_text {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ryde-muted);
+  margin-bottom: 1px;
+}
+
+.header_widgets a {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ryde-navy);
+}
+
+.circle_icon {
+  border-color: var(--ryde-border) !important;
+  color: var(--ryde-accent) !important;
+  transition: all 0.25s var(--ryde-ease);
+}
+
+.header_widgets:hover .circle_icon {
+  background: #fff1f2;
+  border-color: var(--ryde-accent) !important;
+  transform: scale(1.06);
+}
+
+.ryde-welcome-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border: 1px solid var(--ryde-border);
+  color: var(--ryde-navy);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ryde-welcome-pill i {
+  color: var(--ryde-emerald);
+}
+
+#navigation_bar {
+  background: rgba(11, 17, 32, 0.96) !important;
+  backdrop-filter: blur(14px);
+  border: none;
+  box-shadow: 0 8px 30px rgba(11, 17, 32, 0.16);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+#navigation_bar.ryde-nav-scrolled {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  box-shadow: 0 12px 32px rgba(11, 17, 32, 0.28);
+}
+
+#navigation_bar .navbar-nav > li > a {
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  position: relative;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+#navigation_bar .navbar-nav > li > a::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ryde-accent), var(--ryde-accent-2));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s var(--ryde-ease);
+}
+
+#navigation_bar .navbar-nav > li.active > a::after,
+#navigation_bar .navbar-nav > li > a:hover::after {
+  transform: scaleX(1);
+}
+
+#navigation_bar .navbar-nav > li.active > a,
+#navigation_bar .navbar-nav > li > a:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Tactile Buttons with Sheen & Ripple */
+.btn,
+.btn-primary {
+  background: linear-gradient(135deg, var(--ryde-accent), #f43f5e);
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s var(--ryde-ease), box-shadow 0.25s var(--ryde-ease), filter 0.25s ease;
+}
+
+.btn::before,
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s var(--ryde-ease);
+}
+
+.btn:hover::before,
+.btn-primary:hover::before {
+  left: 130%;
+}
+
+.btn:hover,
+.btn:focus,
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--ryde-accent-dark), var(--ryde-accent));
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(225, 29, 72, 0.34);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn .fa {
+  transition: transform 0.25s var(--ryde-ease);
+}
+
+.btn:hover .fa-angle-right,
+.btn:hover .fa-arrow-right {
+  transform: translateX(4px);
+}
+
+.btn.outline {
+  background: transparent;
+  border: 1.5px solid var(--ryde-accent);
+  color: var(--ryde-accent);
+}
+
+.btn.outline:hover {
+  background: linear-gradient(135deg, var(--ryde-accent), #f43f5e);
+  color: #ffffff;
+}
+
+/* Cinematic Hero Section */
+.ryde-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 82px 0 92px;
+  color: #ffffff;
+  background: #0b1120;
+}
+
+.ryde-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('../images/banner-image.jpg') center center / cover no-repeat;
+  opacity: 0.42;
+  transform: scale(1.02);
+  animation: rydeKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes rydeKenBurns {
+  0%   { transform: scale(1.02) translate3d(0, 0, 0); }
+  100% { transform: scale(1.10) translate3d(-1.2%, -0.8%, 0); }
+}
+
+.ryde-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 75% 25%, rgba(225, 29, 72, 0.22), transparent 50%),
+              linear-gradient(115deg, rgba(11, 17, 32, 0.94) 0%, rgba(11, 17, 32, 0.78) 55%, rgba(11, 17, 32, 0.58) 100%);
+}
+
+.ryde-hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  opacity: 0.45;
+  animation: rydeOrbFloat 11s ease-in-out infinite alternate;
+}
+
+.ryde-hero-orb.orb-1 {
+  width: 340px;
+  height: 340px;
+  background: #e11d48;
+  top: -90px;
+  right: 8%;
+}
+
+.ryde-hero-orb.orb-2 {
+  width: 280px;
+  height: 280px;
+  background: #f97316;
+  bottom: -100px;
+  left: 6%;
+  animation-delay: -4s;
+}
+
+@keyframes rydeOrbFloat {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(25px, -25px, 0) scale(1.12); }
+}
+
+.ryde-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Staggered Hero Entrance */
+.ryde-hero-stagger {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: rydeHeroIn 0.85s var(--ryde-ease) forwards;
+}
+
+.ryde-hero-stagger.d1 { animation-delay: 0.05s; }
+.ryde-hero-stagger.d2 { animation-delay: 0.16s; }
+.ryde-hero-stagger.d3 { animation-delay: 0.28s; }
+.ryde-hero-stagger.d4 { animation-delay: 0.38s; }
+.ryde-hero-stagger.d5 { animation-delay: 0.24s; }
+
+@keyframes rydeHeroIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ryde-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(10px);
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fde68a;
+  margin-bottom: 20px;
+}
+
+.ryde-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  animation: rydePulseDot 2s infinite;
+}
+
+@keyframes rydePulseDot {
+  0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+  70%  { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+.ryde-hero h1 {
+  color: #ffffff;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.13;
+  margin-bottom: 18px;
+}
+
+.ryde-hero h1 span {
+  background: linear-gradient(90deg, #fb7185, #fbbf24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.ryde-hero-sub {
+  color: #cbd5e1;
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 550px;
+  margin-bottom: 26px;
+}
+
+.ryde-hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.ryde-hero-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 7px 13px;
+  border-radius: 999px;
+}
+
+.ryde-hero-trust-item i {
+  color: #34d399;
+}
+
+/* Glassmorphism Quick Finder Card */
+.ryde-search-card {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  color: var(--ryde-text);
+  border-radius: 20px;
+  padding: 28px 26px 24px;
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: transform 0.35s var(--ryde-ease), box-shadow 0.35s var(--ryde-ease);
+}
+
+.ryde-search-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 36px 70px -12px rgba(0, 0, 0, 0.62);
+}
+
+.ryde-search-card h3 {
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.ryde-search-card .ryde-search-sub {
+  font-size: 13px;
+  color: var(--ryde-muted);
+  margin-bottom: 18px;
+}
+
+.ryde-search-card label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ryde-navy-2);
+  margin-bottom: 5px;
+}
+
+.ryde-search-card .form-control {
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  font-weight: 600;
+  color: var(--ryde-navy);
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.ryde-search-card .form-control:focus {
+  border-color: var(--ryde-accent);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+}
+
+/* Infinite Brand Marquee Strip */
+.ryde-marquee-band {
+  background: #ffffff;
+  border-bottom: 1px solid var(--ryde-border);
+  padding: 18px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.ryde-marquee-band::before,
+.ryde-marquee-band::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ryde-marquee-band::before {
+  left: 0;
+  background: linear-gradient(90deg, #ffffff, transparent);
+}
+
+.ryde-marquee-band::after {
+  right: 0;
+  background: linear-gradient(270deg, #ffffff, transparent);
+}
+
+.ryde-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rydeMarquee 28s linear infinite;
+}
+
+.ryde-marquee-band:hover .ryde-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes rydeMarquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ryde-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 32px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.ryde-marquee-item i {
+  color: var(--ryde-accent);
+  font-size: 14px;
+}
+
+/* Scroll Reveal Animations */
+[data-ryde-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ryde-ease), transform 0.7s var(--ryde-ease);
+  will-change: opacity, transform;
+}
+
+[data-ryde-reveal="left"] {
+  transform: translateX(-28px);
+}
+
+[data-ryde-reveal="right"] {
+  transform: translateX(28px);
+}
+
+[data-ryde-reveal="scale"] {
+  transform: scale(0.94) translateY(16px);
+}
+
+[data-ryde-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Section Headers */
+.ryde-section-pad {
+  padding: 76px 0;
+}
+
+.ryde-bg-light {
+  background: var(--ryde-bg);
+}
+
+.ryde-section-title {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.ryde-section-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ryde-accent);
+  background: #fff1f2;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.ryde-section-title h2 {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.ryde-section-title h2 span {
+  background: linear-gradient(135deg, var(--ryde-accent), var(--ryde-accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.ryde-section-title p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--ryde-muted);
+  font-size: 15.5px;
+}
+
+/* Interactive Filter Pills */
+.ryde-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.ryde-filter-pill {
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid var(--ryde-border);
+  color: var(--ryde-navy-2);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s var(--ryde-ease);
+}
+
+.ryde-filter-pill:hover {
+  border-color: var(--ryde-accent);
+  color: var(--ryde-accent);
+  transform: translateY(-2px);
+}
+
+.ryde-filter-pill.active {
+  background: linear-gradient(135deg, var(--ryde-navy), var(--ryde-navy-2));
+  color: #ffffff;
+  border-color: var(--ryde-navy);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.22);
+}
+
+/* 3D Tilt & Specular Shine Fleet Cards */
+.ryde-car-card {
+  background: var(--ryde-surface);
+  border: 1px solid var(--ryde-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--ryde-shadow);
+  transition: transform 0.35s var(--ryde-ease), box-shadow 0.35s var(--ryde-ease), border-color 0.3s ease;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 28px);
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.ryde-car-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  pointer-events: none;
+  background: radial-gradient(450px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.26), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ryde-car-card:hover::after {
+  opacity: 1;
+}
+
+.ryde-car-card:hover {
+  border-color: rgba(225, 29, 72, 0.35);
+  box-shadow: var(--ryde-shadow-hover);
+}
+
+.ryde-car-media {
+  position: relative;
+  height: 215px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.ryde-car-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ryde-ease);
+}
+
+.ryde-car-card:hover .ryde-car-media img {
+  transform: scale(1.07);
+}
+
+.ryde-badge-row {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.ryde-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(11, 17, 32, 0.84);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+
+.ryde-badge.ev {
+  background: rgba(5, 150, 105, 0.94);
+}
+
+.ryde-badge.city {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ryde-navy);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.ryde-car-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ryde-car-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ryde-car-brand {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ryde-accent);
+  margin-bottom: 3px;
+}
+
+.ryde-car-title {
+  font-size: 17.5px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.ryde-car-title a {
+  color: var(--ryde-navy);
+}
+
+.ryde-car-title a:hover {
+  color: var(--ryde-accent);
+}
+
+.ryde-car-price {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ryde-car-price strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--ryde-navy);
+  line-height: 1.1;
+  transition: color 0.25s ease;
+}
+
+.ryde-car-card:hover .ryde-car-price strong {
+  color: var(--ryde-accent);
+}
+
+.ryde-car-price span {
+  font-size: 11px;
+  color: var(--ryde-muted);
+  font-weight: 600;
+}
+
+.ryde-car-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 10px;
+  padding: 12px 0;
+  margin: 8px 0 12px;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.ryde-spec-item {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ryde-spec-item i {
+  color: var(--ryde-accent);
+  width: 14px;
+  text-align: center;
+}
+
+.ryde-car-desc {
+  font-size: 13px;
+  color: var(--ryde-muted);
+  line-height: 1.55;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.ryde-car-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ryde-km-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ryde-emerald);
+  background: #ecfdf5;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.ryde-btn-sm {
+  padding: 8px 16px !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+/* Smooth Filter Card Transition */
+.ryde-fleet-item {
+  transition: opacity 0.3s var(--ryde-ease), transform 0.3s var(--ryde-ease);
+}
+
+.ryde-fleet-item.is-filtering-out {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* 3-Step Animated How It Works Timeline */
+.ryde-steps-section {
+  background: linear-gradient(180deg, #0b1120 0%, #162038 100%);
+  color: #ffffff;
+  padding: 76px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ryde-steps-section h2,
+.ryde-steps-section h5 {
+  color: #ffffff;
+}
+
+.ryde-steps-section .ryde-section-title p {
+  color: #94a3b8;
+}
+
+.ryde-step-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 30px 24px;
+  text-align: center;
+  height: 100%;
+  margin-bottom: 24px;
+  transition: transform 0.3s var(--ryde-ease), border-color 0.3s ease, background 0.3s ease;
+}
+
+.ryde-step-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(251, 113, 133, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ryde-step-num {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--ryde-accent), var(--ryde-accent-2));
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 24px rgba(225, 29, 72, 0.35);
+}
+
+.ryde-step-card p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Feature / Value Prop Cards */
+.ryde-feature-card {
+  background: #ffffff;
+  border: 1px solid var(--ryde-border);
+  border-radius: 16px;
+  padding: 28px 22px;
+  height: 100%;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  transition: transform 0.3s var(--ryde-ease), box-shadow 0.3s var(--ryde-ease), border-color 0.3s ease;
+}
+
+.ryde-feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ryde-shadow);
+  border-color: rgba(225, 29, 72, 0.3);
+}
+
+.ryde-feature-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+  color: var(--ryde-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  margin-bottom: 16px;
+  transition: transform 0.3s var(--ryde-ease), background 0.3s ease, color 0.3s ease;
+}
+
+.ryde-feature-card:hover .ryde-feature-icon {
+  transform: scale(1.1) rotate(-4deg);
+  background: linear-gradient(135deg, var(--ryde-accent), var(--ryde-accent-2));
+  color: #ffffff;
+}
+
+.ryde-feature-card h5 {
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.ryde-feature-card p {
+  font-size: 13.5px;
+  color: var(--ryde-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Cities Strip */
+.ryde-cities-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ryde-city-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #ffffff;
+  border: 1.5px solid var(--ryde-border);
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ryde-navy);
+  transition: all 0.25s var(--ryde-ease);
+}
+
+.ryde-city-chip:hover {
+  border-color: var(--ryde-accent);
+  color: var(--ryde-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(225, 29, 72, 0.14);
+}
+
+/* Horizontal Listing Card */
+.ryde-list-card {
+  background: #ffffff;
+  border: 1px solid var(--ryde-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  box-shadow: var(--ryde-shadow);
+  transition: transform 0.3s var(--ryde-ease), box-shadow 0.3s var(--ryde-ease), border-color 0.3s ease;
+}
+
+.ryde-list-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ryde-shadow-hover);
+  border-color: rgba(225, 29, 72, 0.32);
+}
+
+.ryde-list-card-img {
+  width: 38%;
+  min-height: 230px;
+  position: relative;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.ryde-list-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ryde-ease);
+}
+
+.ryde-list-card:hover .ryde-list-card-img img {
+  transform: scale(1.06);
+}
+
+.ryde-list-card-body {
+  width: 62%;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (max-width: 767px) {
+  .ryde-list-card-img,
+  .ryde-list-card-body {
+    width: 100%;
+  }
+  .ryde-hero h1 {
+    font-size: 32px;
+  }
+}
+
+.ryde-spec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ryde-spec-pills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ryde-spec-pills li i {
+  color: var(--ryde-accent);
+  margin: 0;
+}
+
+/* Fare Calculator Sidebar & Pulse Feedback */
+.ryde-fare-box {
+  background: #f8fafc;
+  border: 1px solid var(--ryde-border);
+  border-radius: 12px;
+  padding: 14px 15px;
+  margin-bottom: 16px;
+}
+
+.ryde-fare-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.ryde-fare-row.discount {
+  color: var(--ryde-emerald);
+  font-weight: 700;
+}
+
+.ryde-fare-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ryde-navy);
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+@keyframes rydePricePop {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.12); color: #be123c; }
+  100% { transform: scale(1); }
+}
+
+.ryde-price-pop {
+  animation: rydePricePop 0.35s var(--ryde-ease);
+}
+
+.ryde-deposit-note {
+  font-size: 11.5px;
+  color: var(--ryde-muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+/* Status Badges */
+.ryde-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ryde-status.confirmed {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.ryde-status.pending {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.ryde-status.cancelled {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* Legal / Page Content */
+.ryde-legal-doc {
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid var(--ryde-border);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--ryde-shadow);
+}
+
+.ryde-legal-doc h4 {
+  font-size: 19px;
+  font-weight: 800;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  color: var(--ryde-navy);
+}
+
+.ryde-legal-doc h4:first-child {
+  margin-top: 0;
+}
+
+.ryde-legal-doc p,
+.ryde-legal-doc li {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #475569;
+}
+
+/* Alerts */
+.ryde-alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ryde-alert.success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.ryde-alert.error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* Fun Facts Polish */
+.fun-facts-m {
+  transition: transform 0.3s var(--ryde-ease);
+}
+
+.fun-facts-m:hover {
+  transform: scale(1.06);
+}
+
+/* Equal height grid helper */
+.ryde-flex-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ryde-flex-row > [class*="col-"] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Respect Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ryde-hero-bg,
+  .ryde-hero-orb,
+  .ryde-pulse-dot,
+  .ryde-marquee-track,
+  .ryde-hero-stagger {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-ryde-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
