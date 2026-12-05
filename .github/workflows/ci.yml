@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  php-lint:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -17,10 +17,16 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
-          extensions: pdo, pdo_mysql
+          extensions: pdo, pdo_mysql, curl
 
       - name: Lint All PHP Files
         run: find carrental -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Verify Core Assets & Security Files
+        run: |
+          for f in carrental/.htaccess carrental/404.php carrental/health.php carrental/payment.php carrental/booking-invoice.php carrental/assets/css/modern-ryde.css carrental/assets/js/ryde-motion.js carrental/sqlfile/carrental.sql LICENSE README.md Dockerfile; do
+            test -f "$f" || (echo "Missing required file: $f" && exit 1)
+          done
 
       - name: Verify Indian Fleet Images Exist
         run: |
