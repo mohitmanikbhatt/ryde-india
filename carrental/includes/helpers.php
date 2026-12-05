@@ -272,7 +272,33 @@ if (!function_exists('ensureRydeSchema')) {
                     ADD COLUMN TotalAmount int(11) DEFAULT 0 AFTER TotalDays,
                     ADD COLUMN GSTAmount int(11) DEFAULT 0 AFTER TotalAmount,
                     ADD COLUMN SecurityDeposit int(11) DEFAULT 0 AFTER GSTAmount,
-                    ADD COLUMN PaymentStatus varchar(30) DEFAULT 'Pay at Pickup' AFTER SecurityDeposit");
+                    ADD COLUMN PaymentStatus varchar(40) DEFAULT 'Pay at Pickup' AFTER SecurityDeposit");
+            }
+
+            $payColCheck = $dbh->query("SHOW COLUMNS FROM tblbooking LIKE 'PaymentRef'");
+            if ($payColCheck && $payColCheck->rowCount() === 0) {
+                $dbh->exec("ALTER TABLE tblbooking
+                    ADD COLUMN PaymentMethod varchar(40) DEFAULT 'Pay at Pickup' AFTER PaymentStatus,
+                    ADD COLUMN PaymentRef varchar(120) DEFAULT NULL AFTER PaymentMethod");
+            }
+
+            $dbh->exec("CREATE TABLE IF NOT EXISTS tblpaymentsettings (
+                id int(11) NOT NULL AUTO_INCREMENT,
+                UpiId varchar(120) DEFAULT '',
+                PayeeName varchar(120) DEFAULT 'Ryde India',
+                RazorpayKeyId varchar(120) DEFAULT '',
+                RazorpayKeySecret varchar(120) DEFAULT '',
+                EnableUpi tinyint(1) DEFAULT 1,
+                EnableRazorpay tinyint(1) DEFAULT 0,
+                EnablePayAtPickup tinyint(1) DEFAULT 1,
+                UpdationDate timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                PRIMARY KEY (id)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+            $psCount = (int)$dbh->query("SELECT COUNT(*) FROM tblpaymentsettings")->fetchColumn();
+            if ($psCount === 0) {
+                $dbh->exec("INSERT INTO tblpaymentsettings (id, UpiId, PayeeName, RazorpayKeyId, RazorpayKeySecret, EnableUpi, EnableRazorpay, EnablePayAtPickup)
+                    VALUES (1, '', 'Ryde India', '', '', 1, 0, 1)");
             }
 
             $userCheck = $dbh->query("SHOW COLUMNS FROM tblusers LIKE 'DrivingLicenseNo'");
@@ -291,6 +317,29 @@ if (!function_exists('ensureRydeSchema')) {
         } catch (Exception $ex) {
             // Silently ignore if tables don't exist yet before SQL import
         }
+    }
+}
+
+if (!function_exists('getPaymentSettings')) {
+    function getPaymentSettings(PDO $dbh)
+    {
+        try {
+            $stmt = $dbh->query("SELECT * FROM tblpaymentsettings WHERE id = 1 LIMIT 1");
+            $row = $stmt ? $stmt->fetch(PDO::FETCH_OBJ) : null;
+            if ($row) {
+                return $row;
+            }
+        } catch (Exception $ex) {
+        }
+        return (object) array(
+            'UpiId' => '',
+            'PayeeName' => 'Ryde India',
+            'RazorpayKeyId' => '',
+            'RazorpayKeySecret' => '',
+            'EnableUpi' => 1,
+            'EnableRazorpay' => 0,
+            'EnablePayAtPickup' => 1,
+        );
     }
 }
 

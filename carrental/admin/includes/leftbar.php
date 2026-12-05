@@ -15,6 +15,7 @@
       </ul>
     </li>
     <li><a href="manage-bookings.php"><i class="fa fa-calendar-check-o"></i> Manage Bookings</a></li>
+    <li><a href="payment-settings.php"><i class="fa fa-inr"></i> Payment Gateway</a></li>
     <li><a href="testimonials.php"><i class="fa fa-comments"></i> Testimonials</a></li>
     <li><a href="manage-conactusquery.php"><i class="fa fa-envelope"></i> Contact Queries</a></li>
     <li><a href="reg-users.php"><i class="fa fa-users"></i> Registered Users</a></li>

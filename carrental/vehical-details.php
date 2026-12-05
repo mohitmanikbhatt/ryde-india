@@ -64,10 +64,12 @@ if ($vehicle && isset($_POST['submit'])) {
 
                 $bookingNo = 'RYDE-' . date('Y') . '-' . random_int(1000, 9999);
                 $status = 0;
-                $paymentStatus = 'Pay at Pickup';
+                $payChoice = ($_POST['paymentchoice'] ?? 'upi') === 'pickup' ? 'pickup' : 'online';
+                $paymentStatus = ($payChoice === 'online') ? 'Pending Payment' : 'Pay at Pickup';
+                $paymentMethod = ($payChoice === 'online') ? 'UPI' : 'Pay at Pickup';
 
-                $ins = $dbh->prepare("INSERT INTO tblbooking(BookingNumber, userEmail, VehicleId, FromDate, ToDate, PickupLocation, RentalType, TotalDays, TotalAmount, GSTAmount, SecurityDeposit, PaymentStatus, message, Status)
-                    VALUES(:bno, :useremail, :vhid, :fromdate, :todate, :pickup, :rtype, :days, :total, :gst, :deposit, :pstatus, :message, :status)");
+                $ins = $dbh->prepare("INSERT INTO tblbooking(BookingNumber, userEmail, VehicleId, FromDate, ToDate, PickupLocation, RentalType, TotalDays, TotalAmount, GSTAmount, SecurityDeposit, PaymentStatus, PaymentMethod, message, Status)
+                    VALUES(:bno, :useremail, :vhid, :fromdate, :todate, :pickup, :rtype, :days, :total, :gst, :deposit, :pstatus, :pmethod, :message, :status)");
                 $ins->execute(array(
                     ':bno' => $bookingNo,
                     ':useremail' => $useremail,
@@ -81,12 +83,17 @@ if ($vehicle && isset($_POST['submit'])) {
                     ':gst' => $fare['gst_amount'],
                     ':deposit' => $fare['security_deposit'],
                     ':pstatus' => $paymentStatus,
+                    ':pmethod' => $paymentMethod,
                     ':message' => $message,
                     ':status' => $status,
                 ));
 
                 $newId = (int)$dbh->lastInsertId();
                 if ($newId > 0) {
+                    if ($payChoice === 'online') {
+                        header("Location: payment.php?booking_id=" . $newId);
+                        exit;
+                    }
                     $createdBookingId = $newId;
                     $createdBookingRef = $bookingNo;
                     $bookingSuccess = "Booking {$bookingNo} submitted! Total fare: " . formatINR($fare['total_amount']) . " ({$fare['days']} day" . ($fare['days'] > 1 ? 's' : '') . ", incl. 5% GST).";
@@ -349,6 +356,14 @@ $pageTitle = $vehicle ? ($vehicle->BrandName . ' ' . $vehicle->VehiclesTitle . '
               <div class="ryde-deposit-note" id="calcDepositNote">
                 + Refundable Security Deposit: <strong><?php echo formatINR($deposit); ?></strong> (collected at pickup)
               </div>
+            </div>
+
+            <div class="form-group">
+              <label style="font-size:12px; font-weight:700; color:#475569;">Payment Option</label>
+              <select class="form-control" name="paymentchoice">
+                <option value="online">Pay Online Now (0% Fee UPI QR / Card)</option>
+                <option value="pickup">Pay at Pickup (Cash / UPI at Handover)</option>
+              </select>
             </div>
 
             <div class="form-group">

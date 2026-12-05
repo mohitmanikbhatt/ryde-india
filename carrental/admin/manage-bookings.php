@@ -27,6 +27,15 @@ if (isset($_REQUEST['aeid'])) {
     $query->execute();
     $msg = "Booking confirmed successfully.";
 }
+
+if (isset($_REQUEST['pid'])) {
+    $pid = intval($_GET['pid']);
+    $sql = "UPDATE tblbooking SET PaymentStatus = 'Paid Online', Status = 1 WHERE id = :pid";
+    $query = $dbh->prepare($sql);
+    $query->bindParam(':pid', $pid, PDO::PARAM_INT);
+    $query->execute();
+    $msg = "Payment verified & booking confirmed.";
+}
 ?>
 <!doctype html>
 <html lang="en" class="no-js">
@@ -67,6 +76,7 @@ if (isset($_REQUEST['aeid'])) {
                       <th>Hub &amp; Mode</th>
                       <th>Dates</th>
                       <th>Fare (₹)</th>
+                      <th>Payment / UTR</th>
                       <th>Status</th>
                       <th>Action</th>
                     </tr>
@@ -75,7 +85,8 @@ if (isset($_REQUEST['aeid'])) {
                     <?php
                     $sql = "SELECT u.FullName, u.ContactNo, b.BrandName, v.VehiclesTitle, v.PricePerDay,
                                    bk.id, bk.BookingNumber, bk.FromDate, bk.ToDate, bk.PickupLocation, bk.RentalType,
-                                   bk.TotalDays, bk.TotalAmount, bk.message, bk.VehicleId AS vid, bk.Status, bk.PostingDate
+                                   bk.TotalDays, bk.TotalAmount, bk.PaymentStatus, bk.PaymentMethod, bk.PaymentRef,
+                                   bk.message, bk.VehicleId AS vid, bk.Status, bk.PostingDate
                             FROM tblbooking bk
                             JOIN tblvehicles v ON v.id = bk.VehicleId
                             JOIN tblusers u ON u.EmailId = bk.userEmail
@@ -88,6 +99,7 @@ if (isset($_REQUEST['aeid'])) {
                     foreach ($results as $result) {
                         $ref = $result->BookingNumber ?: ('RYDE-' . $result->id);
                         $amt = !empty($result->TotalAmount) ? $result->TotalAmount : $result->PricePerDay;
+                        $pStatus = $result->PaymentStatus ?: 'Pay at Pickup';
                     ?>
                     <tr>
                       <td><?php echo $cnt; ?></td>
@@ -98,6 +110,12 @@ if (isset($_REQUEST['aeid'])) {
                       <td><?php echo e($result->FromDate . ' to ' . $result->ToDate); ?><br><small class="text-muted"><?php echo (int)($result->TotalDays ?: 1); ?> day(s)</small></td>
                       <td><strong><?php echo formatINR($amt); ?></strong></td>
                       <td>
+                        <span class="label <?php echo $pStatus === 'Paid Online' ? 'label-success' : ($pStatus === 'UPI Verification Pending' ? 'label-info' : 'label-default'); ?>">
+                          <?php echo e($pStatus); ?>
+                        </span>
+                        <?php if (!empty($result->PaymentRef)) { ?><br><small>UTR: <code><?php echo e($result->PaymentRef); ?></code></small><?php } ?>
+                      </td>
+                      <td>
                         <?php if ((int)$result->Status === 1) { ?>
                           <span class="label label-success">Confirmed</span>
                         <?php } elseif ((int)$result->Status === 2) { ?>
@@ -107,6 +125,9 @@ if (isset($_REQUEST['aeid'])) {
                         <?php } ?>
                       </td>
                       <td>
+                        <?php if ($pStatus !== 'Paid Online') { ?>
+                          <a href="manage-bookings.php?pid=<?php echo (int)$result->id; ?>" onclick="return confirm('Mark payment verified & confirm booking?');" class="btn btn-xs btn-primary" style="margin-bottom:3px;">Verify Paid</a>
+                        <?php } ?>
                         <a href="manage-bookings.php?aeid=<?php echo (int)$result->id; ?>" onclick="return confirm('Confirm this booking?');" class="btn btn-xs btn-success">Confirm</a>
                         <a href="manage-bookings.php?eid=<?php echo (int)$result->id; ?>" onclick="return confirm('Cancel this booking?');" class="btn btn-xs btn-danger">Cancel</a>
                       </td>

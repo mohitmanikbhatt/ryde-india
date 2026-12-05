@@ -125,6 +125,10 @@ $pageTitle = 'My Bookings & Invoices | Ryde India';
                     <p style="font-size:13px; color:#475569; margin-bottom:4px;">
                       <b>Hub:</b> <?php echo e($pickupLoc); ?> &bull; <b>Total:</b> <strong style="color:#0f172a;"><?php echo formatINR($totalAmt); ?></strong>
                     </p>
+                    <p style="font-size:12.5px; color:#475569; margin-bottom:4px;">
+                      <b>Payment:</b> <?php echo e($bk->PaymentStatus ?: 'Pay at Pickup'); ?>
+                      <?php if (!empty($bk->PaymentRef)) { ?> (Ref: <code><?php echo e($bk->PaymentRef); ?></code>)<?php } ?>
+                    </p>
                     <?php if (!empty($bk->message)) { ?>
                       <p style="font-size:12.5px; color:#64748b; margin-bottom:0;"><b>Notes:</b> <?php echo e($bk->message); ?></p>
                     <?php } ?>
@@ -138,7 +142,15 @@ $pageTitle = 'My Bookings & Invoices | Ryde India';
                       <span class="ryde-status pending">Pending Approval</span>
                     <?php } ?>
 
-                    <div style="margin-top:10px;">
+                    <?php if ((int)$bk->Status !== 2 && ($bk->PaymentStatus ?? '') !== 'Paid Online') { ?>
+                      <div style="margin-top:8px;">
+                        <a href="payment.php?booking_id=<?php echo (int)$bk->id; ?>" class="btn ryde-btn-sm" style="padding:5px 12px !important; font-size:12px !important;">
+                          <i class="fa fa-qrcode"></i> Pay Now (UPI)
+                        </a>
+                      </div>
+                    <?php } ?>
+
+                    <div style="margin-top:8px;">
                       <a href="booking-invoice.php?id=<?php echo (int)$bk->id; ?>" class="btn outline ryde-btn-sm" style="padding:5px 12px !important; font-size:12px !important;">
                         <i class="fa fa-file-text-o"></i> GST Invoice
                       </a>

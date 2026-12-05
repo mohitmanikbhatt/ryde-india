@@ -148,17 +148,39 @@ CREATE TABLE `tblbooking` (
   `TotalAmount` int(11) DEFAULT 0,
   `GSTAmount` int(11) DEFAULT 0,
   `SecurityDeposit` int(11) DEFAULT 0,
-  `PaymentStatus` varchar(30) DEFAULT 'Pay at Pickup',
+  `PaymentStatus` varchar(40) DEFAULT 'Pay at Pickup',
+  `PaymentMethod` varchar(40) DEFAULT 'Pay at Pickup',
+  `PaymentRef` varchar(120) DEFAULT NULL,
   `message` varchar(255) DEFAULT NULL,
   `Status` int(11) DEFAULT 0,
   `PostingDate` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO `tblbooking` (`id`, `BookingNumber`, `userEmail`, `VehicleId`, `FromDate`, `ToDate`, `PickupLocation`, `RentalType`, `TotalDays`, `TotalAmount`, `GSTAmount`, `SecurityDeposit`, `PaymentStatus`, `message`, `Status`, `PostingDate`) VALUES
-(1, 'RYDE-2026-1001', 'test@gmail.com', 4, '2026-12-10', '2026-12-13', 'Bengaluru', 'Self-Drive', 3, 7872, 375, 4000, 'Pay at Pickup', 'Weekend Coorg family drive, pickup at Indiranagar hub 9 AM.', 1, '2026-11-28 11:15:00'),
-(2, 'RYDE-2026-1002', 'priya.nair@rydeindia.in', 10, '2026-12-15', '2026-12-17', 'Mumbai', 'Chauffeur-Driven', 2, 7348, 350, 0, 'Confirmed - Corporate', 'Airport pickup Terminal 2 & Pune Expressway round trip.', 1, '2026-11-30 16:40:00'),
-(3, 'RYDE-2026-1003', 'test@gmail.com', 6, '2026-12-24', '2026-12-28', 'Goa', 'Self-Drive', 4, 16796, 800, 6000, 'Pay at Pickup', 'North & South Goa Christmas holiday trip, Dabolim Airport delivery.', 0, '2026-12-03 09:25:00');
+INSERT INTO `tblbooking` (`id`, `BookingNumber`, `userEmail`, `VehicleId`, `FromDate`, `ToDate`, `PickupLocation`, `RentalType`, `TotalDays`, `TotalAmount`, `GSTAmount`, `SecurityDeposit`, `PaymentStatus`, `PaymentMethod`, `PaymentRef`, `message`, `Status`, `PostingDate`) VALUES
+(1, 'RYDE-2026-1001', 'test@gmail.com', 4, '2026-12-10', '2026-12-13', 'Bengaluru', 'Self-Drive', 3, 7872, 375, 4000, 'Paid Online', 'UPI', 'UTR634019284712', 'Weekend Coorg family drive, pickup at Indiranagar hub 9 AM.', 1, '2026-11-28 11:15:00'),
+(2, 'RYDE-2026-1002', 'priya.nair@rydeindia.in', 10, '2026-12-15', '2026-12-17', 'Mumbai', 'Chauffeur-Driven', 2, 7348, 350, 0, 'Paid Online', 'UPI', 'UTR634055901234', 'Airport pickup Terminal 2 & Pune Expressway round trip.', 1, '2026-11-30 16:40:00'),
+(3, 'RYDE-2026-1003', 'test@gmail.com', 6, '2026-12-24', '2026-12-28', 'Goa', 'Self-Drive', 4, 16796, 800, 6000, 'Pay at Pickup', 'Pay at Pickup', NULL, 'North & South Goa Christmas holiday trip, Dabolim Airport delivery.', 0, '2026-12-03 09:25:00');
+
+-- --------------------------------------------------------
+-- Table structure for table `tblpaymentsettings`
+-- --------------------------------------------------------
+DROP TABLE IF EXISTS `tblpaymentsettings`;
+CREATE TABLE `tblpaymentsettings` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `UpiId` varchar(120) DEFAULT '',
+  `PayeeName` varchar(120) DEFAULT 'Ryde India',
+  `RazorpayKeyId` varchar(120) DEFAULT '',
+  `RazorpayKeySecret` varchar(120) DEFAULT '',
+  `EnableUpi` tinyint(1) DEFAULT 1,
+  `EnableRazorpay` tinyint(1) DEFAULT 0,
+  `EnablePayAtPickup` tinyint(1) DEFAULT 1,
+  `UpdationDate` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `tblpaymentsettings` (`id`, `UpiId`, `PayeeName`, `RazorpayKeyId`, `RazorpayKeySecret`, `EnableUpi`, `EnableRazorpay`, `EnablePayAtPickup`) VALUES
+(1, '', 'Ryde India', '', '', 1, 0, 1);
 
 -- --------------------------------------------------------
 -- Table structure for table `tblcontactusinfo`

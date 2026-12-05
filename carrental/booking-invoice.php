@@ -175,7 +175,10 @@ $ref = !empty($inv->BookingNumber) ? $inv->BookingNumber : ('RYDE-' . str_pad((s
 
   <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:14px 16px; font-size:12.5px; color:#475569;">
     <strong>Refundable Security Deposit:</strong> <?php echo formatINR($securityDeposit); ?> (collected via UPI/Card at vehicle handover &amp; refunded within 24 hours of return inspection).<br>
-    <strong>Payment Mode:</strong> <?php echo e($inv->PaymentStatus ?: 'Pay at Pickup'); ?> &bull; FASTag highway tolls settled at actuals.
+    <strong>Payment Status:</strong> <?php echo e($inv->PaymentStatus ?: 'Pay at Pickup'); ?>
+    <?php if (!empty($inv->PaymentMethod)) { ?> (<?php echo e($inv->PaymentMethod); ?>)<?php } ?>
+    <?php if (!empty($inv->PaymentRef)) { ?> &bull; <strong>Txn / UTR Ref:</strong> <?php echo e($inv->PaymentRef); ?><?php } ?>
+    &bull; FASTag highway tolls settled at actuals.
   </div>
 </div>
 </body>
