@@ -172,9 +172,60 @@ if (!function_exists('verifyCsrf')) {
     }
 }
 
+if (!function_exists('splitSqlStatements')) {
+    /**
+     * Quote-aware SQL statement splitter for safe first-boot seeding.
+     */
+    function splitSqlStatements($sql)
+    {
+        $statements = array();
+        $buffer = '';
+        $inSingle = false;
+        $inDouble = false;
+        $len = strlen($sql);
+
+        for ($i = 0; $i < $len; $i++) {
+            $ch = $sql[$i];
+            $prev = $i > 0 ? $sql[$i - 1] : '';
+
+            // Skip single-line -- comments when outside quotes
+            if (!$inSingle && !$inDouble && $ch === '-' && $i + 1 < $len && $sql[$i + 1] === '-') {
+                $nl = strpos($sql, "\n", $i);
+                if ($nl === false) {
+                    break;
+                }
+                $i = $nl;
+                continue;
+            }
+
+            if ($ch === "'" && !$inDouble && $prev !== '\\') {
+                $inSingle = !$inSingle;
+            } elseif ($ch === '"' && !$inSingle && $prev !== '\\') {
+                $inDouble = !$inDouble;
+            }
+
+            if ($ch === ';' && !$inSingle && !$inDouble) {
+                $trimmed = trim($buffer);
+                if ($trimmed !== '' && strpos($trimmed, '/*!') !== 0) {
+                    $statements[] = $trimmed;
+                }
+                $buffer = '';
+            } else {
+                $buffer .= $ch;
+            }
+        }
+
+        $tail = trim($buffer);
+        if ($tail !== '' && strpos($tail, '/*!') !== 0) {
+            $statements[] = $tail;
+        }
+        return $statements;
+    }
+}
+
 if (!function_exists('ensureRydeSchema')) {
     /**
-     * Safely upgrades legacy carrental tables with modern Indian car rental columns.
+     * Safely initializes empty cloud DBs and upgrades legacy carrental tables.
      */
     function ensureRydeSchema(PDO $dbh)
     {
@@ -185,6 +236,18 @@ if (!function_exists('ensureRydeSchema')) {
         $checked = true;
 
         try {
+            $tblCheck = $dbh->query("SHOW TABLES LIKE 'tblvehicles'");
+            if ($tblCheck && $tblCheck->rowCount() === 0) {
+                $sqlFile = __DIR__ . '/../sqlfile/carrental.sql';
+                if (is_file($sqlFile)) {
+                    $rawSql = file_get_contents($sqlFile);
+                    foreach (splitSqlStatements($rawSql) as $stmtSql) {
+                        $dbh->exec($stmtSql);
+                    }
+                }
+                return;
+            }
+
             $colCheck = $dbh->query("SHOW COLUMNS FROM tblvehicles LIKE 'BodyType'");
             if ($colCheck && $colCheck->rowCount() === 0) {
                 $dbh->exec("ALTER TABLE tblvehicles

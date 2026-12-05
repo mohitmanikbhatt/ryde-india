@@ -1,0 +1,29 @@
+name: Ryde India CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_mysql
+
+      - name: Lint All PHP Files
+        run: find carrental -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Verify Indian Fleet Images Exist
+        run: |
+          for img in maruti-swift.jpg maruti-baleno.jpg maruti-ertiga.jpg tata-nexon-ev.jpg tata-harrier.jpg mahindra-thar.jpg mahindra-xuv700.jpg hyundai-creta.jpg hyundai-i20.jpg honda-city.jpg kia-seltos.jpg toyota-innova-hycross.jpg toyota-fortuner.jpg; do
+            test -f "carrental/admin/img/vehicleimages/$img" || (echo "Missing $img" && exit 1)
+          done

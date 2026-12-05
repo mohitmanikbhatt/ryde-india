@@ -58,6 +58,17 @@ A modern, responsive Indian car rental web application built with **PHP (PDO)**,
 
 ---
 
+## Live Cloud Deployment (GitHub + Backend Server + Managed MySQL)
+
+This repository includes a production `Dockerfile`, `railway.toml`, `render.yaml`, `/health.php`, and **automatic first-boot database seeding** (`ensureRydeSchema()`).
+
+1. **Push to GitHub** (`ryde-india`).
+2. **Deploy Backend + MySQL (Railway or Render + TiDB/Aiven):**
+   - Connect your GitHub repository to **Railway** (add a **MySQL** service and link `MYSQL_URL` / `MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD`, `MYSQLDATABASE`), **or** deploy via **Render** Blueprint (`render.yaml`) + a free MySQL database (e.g. **Aiven** or **TiDB Cloud**) with `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_SSL=true`.
+3. Open your generated HTTPS URL — on the very first visit, `ensureRydeSchema()` automatically creates all tables and seeds the 13 Indian cars, brands, pages, and demo accounts.
+
+---
+
 ## License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.  

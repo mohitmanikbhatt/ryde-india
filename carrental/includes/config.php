@@ -5,7 +5,30 @@ if (is_file($localConfig)) {
     require_once $localConfig;
 }
 
-// Resolve DB credentials: config.local.php -> Environment Vars (Railway/Render/Cloud) -> XAMPP defaults.
+// Support single connection URL (e.g. MYSQL_URL or DATABASE_URL on Railway/Render/Aiven).
+$dbUrl = getenv('MYSQL_URL') ?: (getenv('DATABASE_URL') ?: '');
+if ($dbUrl !== '' && strpos($dbUrl, 'mysql://') === 0) {
+    $parts = parse_url($dbUrl);
+    if ($parts !== false) {
+        if (!defined('DB_HOST') && !empty($parts['host'])) {
+            define('DB_HOST', $parts['host']);
+        }
+        if (!defined('DB_PORT') && !empty($parts['port'])) {
+            define('DB_PORT', (string)$parts['port']);
+        }
+        if (!defined('DB_USER') && isset($parts['user'])) {
+            define('DB_USER', urldecode($parts['user']));
+        }
+        if (!defined('DB_PASS') && isset($parts['pass'])) {
+            define('DB_PASS', urldecode($parts['pass']));
+        }
+        if (!defined('DB_NAME') && !empty($parts['path'])) {
+            define('DB_NAME', ltrim($parts['path'], '/'));
+        }
+    }
+}
+
+// Resolve DB credentials: config.local.php -> URI -> Env Vars -> XAMPP defaults.
 if (!defined('DB_HOST')) {
     define('DB_HOST', getenv('DB_HOST') ?: (getenv('MYSQLHOST') ?: 'localhost'));
 }
@@ -29,16 +52,15 @@ if (!defined('DB_NAME')) {
 // Establish database connection.
 try {
     $dsn = "mysql:host=" . DB_HOST . ";port=" . DB_PORT . ";dbname=" . DB_NAME . ";charset=utf8mb4";
-    $dbh = new PDO(
-        $dsn,
-        DB_USER,
-        DB_PASS,
-        array(
-            PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES 'utf8mb4'",
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ,
-        )
+    $pdoOptions = array(
+        PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES 'utf8mb4'",
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ,
     );
+    if (getenv('DB_SSL') === 'true') {
+        $pdoOptions[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+    }
+    $dbh = new PDO($dsn, DB_USER, DB_PASS, $pdoOptions);
 } catch (PDOException $e) {
     exit("Database Connection Error: " . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8'));
 }
