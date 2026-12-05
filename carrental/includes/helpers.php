@@ -287,7 +287,7 @@ if (!function_exists('ensureRydeSchema')) {
                 SET Address = 'Haldwani, Uttarakhand, India',
                     EmailId = 'mohitmbhatt22@gmail.com',
                     ContactNo = '+91 9458162649'
-                WHERE EmailId = 'support@rydeindia.in'");
+                WHERE EmailId IN ('support@rydeindia.in', 'test@test.com', 'info@example.com')");
         } catch (Exception $ex) {
             // Silently ignore if tables don't exist yet before SQL import
         }
