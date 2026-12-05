@@ -90,13 +90,8 @@ $pageTitle = 'Contact Us | Ryde India';
       </div>
 
       <div class="col-md-6">
-        <h3>Contact &amp; Owner Details</h3>
+        <h3>Contact Information</h3>
         <div class="contact_detail" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:28px;">
-          <div style="margin-bottom:16px;">
-            <span class="ryde-section-eyebrow" style="margin-bottom:4px;">Project Owner &amp; Web Developer</span>
-            <h4 style="margin:2px 0 4px; font-weight:800;">Mohit Manik Bhatt</h4>
-            <p style="font-size:13px; color:#64748b; margin:0;">MCA Student &bull; Full-Stack Web Developer</p>
-          </div>
           <?php if ($cInfo) { ?>
           <ul>
             <li>
@@ -114,19 +109,8 @@ $pageTitle = 'Contact Us | Ryde India';
           </ul>
           <?php } ?>
           <hr>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
-            <a href="https://www.linkedin.com/in/mohitmanikbhatt" target="_blank" rel="noopener noreferrer" class="btn outline ryde-btn-sm">
-              <i class="fa fa-linkedin"></i> LinkedIn
-            </a>
-            <a href="https://github.com/mohitmanikbhatt" target="_blank" rel="noopener noreferrer" class="btn outline ryde-btn-sm">
-              <i class="fa fa-github"></i> GitHub
-            </a>
-            <a href="https://web.mybharat.gov.in/youth-publicprofile/details/mohitmanikbhatt" target="_blank" rel="noopener noreferrer" class="btn outline ryde-btn-sm">
-              <i class="fa fa-globe"></i> Portfolio
-            </a>
-          </div>
-          <p style="font-size:13px; color:#475569; margin:0;">
-            <strong>24x7 Roadside Assistance &amp; Airport Hubs:</strong> Haldwani, Delhi NCR (DEL), Bengaluru (BLR), Mumbai (BOM), Hyderabad (HYD), Goa (GOI), Pune, Chennai, Jaipur, Chandigarh &amp; Kochi.
+          <p style="font-size:13.5px; color:#475569; margin:0;">
+            <strong>24x7 Roadside Assistance &amp; Airport Hubs:</strong> Bengaluru (BLR), Mumbai (BOM), Delhi NCR (DEL), Hyderabad (HYD), Goa (GOI), Pune, Chennai, Jaipur, Chandigarh &amp; Kochi.
           </p>
         </div>
       </div>
