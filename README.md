@@ -1,5 +1,7 @@
 # Ryde India — Self-Drive & Chauffeur Car Rental Portal
 
+**Live Website:** [https://rydeindia.gt.tc/](https://rydeindia.gt.tc/) &bull; **Admin Console:** [https://rydeindia.gt.tc/admin/](https://rydeindia.gt.tc/admin/)
+
 A modern, responsive Indian car rental web application built with **PHP (PDO)**, **MySQL**, **Bootstrap 3**, and a custom **CSS3 + Vanilla JS** motion system. Designed for transparent **INR (`₹`)** billing, city-hub filtering across India, live fare & GST calculation, printable GST tax invoices, and an analytics-backed Admin Console.
 
 > **Author:** Mohit Manik Bhatt (Haldwani, Uttarakhand, India)  

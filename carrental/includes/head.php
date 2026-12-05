@@ -9,9 +9,10 @@ $metaDesc = isset($pageDescription) && $pageDescription !== '' ? $pageDescriptio
 <meta name="description" content="<?php echo e($metaDesc); ?>">
 <meta name="theme-color" content="#0b1120">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://rydeindia.gt.tc/">
 <meta property="og:title" content="<?php echo e($docTitle); ?>">
 <meta property="og:description" content="<?php echo e($metaDesc); ?>">
-<meta property="og:image" content="admin/img/vehicleimages/mahindra-thar.jpg">
+<meta property="og:image" content="https://rydeindia.gt.tc/admin/img/vehicleimages/mahindra-thar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <title><?php echo e($docTitle); ?></title>
 <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
