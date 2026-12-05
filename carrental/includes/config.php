@@ -58,6 +58,10 @@ try {
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ,
     );
     if (getenv('DB_SSL') === 'true') {
+        $caPath = getenv('DB_SSL_CA') ?: '/etc/ssl/certs/ca-certificates.crt';
+        if (is_file($caPath)) {
+            $pdoOptions[PDO::MYSQL_ATTR_SSL_CA] = $caPath;
+        }
         $pdoOptions[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
     }
     $dbh = new PDO($dsn, DB_USER, DB_PASS, $pdoOptions);
