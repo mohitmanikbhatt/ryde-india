@@ -1,7 +1,7 @@
 ========================================================
   RYDE INDIA - Self-Drive & Chauffeur Car Rental Portal
   Author  : Mohit Manik Bhatt
-  License : MIT License (Copyright (c) 2026 Mohit Manik Bhatt)
+  License : All Rights Reserved (Copyright (c) 2026 Mohit Manik Bhatt)
 ========================================================
 
 SETUP INSTRUCTIONS (XAMPP / WAMP / LAMP):

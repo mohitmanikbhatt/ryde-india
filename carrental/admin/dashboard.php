@@ -222,7 +222,7 @@ $recentBookings = $dbh->query("SELECT bk.id, bk.BookingNumber, bk.FromDate, bk.T
           </div>
 
           <p class="text-center text-muted" style="margin:20px 0 10px; font-size:12.5px;">
-            &copy; <?php echo date('Y'); ?> <strong>Mohit Manik Bhatt</strong> &mdash; Ryde India Car Rental Portal. Released under the <a href="../page.php?type=license" target="_blank">MIT License</a>.
+            &copy; <?php echo date('Y'); ?> <strong>Mohit Manik Bhatt</strong> &mdash; Ryde India Car Rental Portal. <a href="../page.php?type=license" target="_blank">All Rights Reserved</a>.
           </p>
 
         </div>

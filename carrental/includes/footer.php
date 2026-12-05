@@ -54,7 +54,7 @@ if (isset($_POST['emailsubscibe'])) {
           <ul>
             <li><a href="page.php?type=privacy">Privacy Policy</a></li>
             <li><a href="page.php?type=terms">Terms &amp; Conditions</a></li>
-            <li><a href="page.php?type=license">Software License (MIT)</a></li>
+            <li><a href="page.php?type=license">Copyright &amp; License</a></li>
             <li><a href="admin/">Admin Console</a></li>
           </ul>
         </div>
@@ -89,7 +89,7 @@ if (isset($_POST['emailsubscibe'])) {
           </div>
         </div>
         <div class="col-md-6 col-md-pull-6">
-          <p class="copy-right">&copy; <?php echo date('Y'); ?> <strong>Mohit Manik Bhatt</strong> &mdash; Ryde India. Licensed under the <a href="page.php?type=license" style="color:#fb7185; font-weight:700;">MIT License</a>.</p>
+          <p class="copy-right">&copy; <?php echo date('Y'); ?> <strong>Mohit Manik Bhatt</strong> &mdash; Ryde India. <a href="page.php?type=license" style="color:#fb7185; font-weight:700;">All Rights Reserved</a>.</p>
         </div>
       </div>
     </div>

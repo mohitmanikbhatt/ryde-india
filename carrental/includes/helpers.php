@@ -314,6 +314,12 @@ if (!function_exists('ensureRydeSchema')) {
                     EmailId = 'mohitmbhatt22@gmail.com',
                     ContactNo = '+91 9458162649'
                 WHERE EmailId IN ('support@rydeindia.in', 'test@test.com', 'info@example.com')");
+
+            // Upgrade license page from MIT to All Rights Reserved if previously seeded
+            $dbh->exec("UPDATE tblpages
+                SET PageName = 'Copyright & License',
+                    detail = '<div class=\"ryde-legal-doc\"><h4>All Rights Reserved &mdash; Proprietary Notice</h4><p><strong>Copyright &copy; 2026 Mohit Manik Bhatt. All Rights Reserved.</strong></p><p>This website and its source code are made publicly visible strictly for portfolio review and authorized customer use.</p><p>No permission is granted to copy, reproduce, modify, redistribute, deploy, or sell any part of this software, its design, or its assets without prior written consent from <strong>Mohit Manik Bhatt</strong>.</p></div>'
+                WHERE type = 'license' AND PageName = 'MIT Software License'");
         } catch (Exception $ex) {
             // Silently ignore if tables don't exist yet before SQL import
         }

@@ -8,7 +8,7 @@
 [![CI Status](https://img.shields.io/github/actions/workflow/status/mohitmanikbhatt/ryde-india/ci.yml?branch=main&style=for-the-badge&label=PHP%20CI)](https://github.com/mohitmanikbhatt/ryde-india/actions)
 [![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
 [![MySQL](https://img.shields.io/badge/MySQL-5.7%2B%20%2F%208.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-059669?style=for-the-badge)](LICENSE)
+[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-dc2626?style=for-the-badge)](LICENSE)
 
 [**Explore Live Portal**](https://rydeindia.gt.tc/) &bull; [**Admin Console**](https://rydeindia.gt.tc/admin/) &bull; [**Report a Bug**](.github/ISSUE_TEMPLATE/bug_report.md) &bull; [**Request Feature**](.github/ISSUE_TEMPLATE/feature_request.md)
 
@@ -157,4 +157,5 @@ Created and maintained by **Mohit Manik Bhatt**
 - LinkedIn: [linkedin.com/in/mohitmanikbhatt](https://www.linkedin.com/in/mohitmanikbhatt)
 - Email: `mohitmbhatt22@gmail.com`
 
-Released under the **[MIT License](LICENSE)** &copy; 2026 Mohit Manik Bhatt.
+**&copy; 2026 Mohit Manik Bhatt. All Rights Reserved.**  
+This repository is published strictly for **public viewing and portfolio/recruiter evaluation**. No permission is granted to copy, modify, redistribute, deploy, or reuse this code or its assets without written permission from the author. See [LICENSE](LICENSE).

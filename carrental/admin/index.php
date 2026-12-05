@@ -55,7 +55,7 @@ if (isset($_POST['login'])) {
                 </form>
                 <p class="text-center text-muted" style="margin-top:14px; font-size:12px;">
                   Demo Admin: <code>admin</code> / <code>Test@12345</code> &bull; <a href="../index.php">Back to Portal</a><br>
-                  &copy; <?php echo date('Y'); ?> Mohit Manik Bhatt &bull; MIT License
+                  &copy; <?php echo date('Y'); ?> Mohit Manik Bhatt &bull; All Rights Reserved
                 </p>
               </div>
             </div>
