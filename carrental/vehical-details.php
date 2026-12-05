@@ -7,6 +7,7 @@ $vhid = isset($_GET['vhid']) ? intval($_GET['vhid']) : 0;
 $bookingError = '';
 $bookingSuccess = '';
 $createdBookingRef = '';
+$createdBookingId = 0;
 
 // Fetch selected vehicle upfront so booking calculation uses authoritative DB price
 $vStmt = $dbh->prepare("SELECT v.*, b.BrandName, b.id AS bid FROM tblvehicles v JOIN tblbrands b ON b.id = v.VehiclesBrand WHERE v.id = :vhid LIMIT 1");
@@ -84,7 +85,9 @@ if ($vehicle && isset($_POST['submit'])) {
                     ':status' => $status,
                 ));
 
-                if ($dbh->lastInsertId()) {
+                $newId = (int)$dbh->lastInsertId();
+                if ($newId > 0) {
+                    $createdBookingId = $newId;
                     $createdBookingRef = $bookingNo;
                     $bookingSuccess = "Booking {$bookingNo} submitted! Total fare: " . formatINR($fare['total_amount']) . " ({$fare['days']} day" . ($fare['days'] > 1 ? 's' : '') . ", incl. 5% GST).";
                 } else {
@@ -154,6 +157,11 @@ $pageTitle = $vehicle ? ($vehicle->BrandName . ' ' . $vehicle->VehiclesTitle . '
 
     $defaultFrom = date('Y-m-d', strtotime('+1 day'));
     $defaultTo = date('Y-m-d', strtotime('+3 days'));
+
+    // Fetch upcoming reserved date ranges to show transparent availability
+    $resStmt = $dbh->prepare("SELECT FromDate, ToDate, Status FROM tblbooking WHERE VehicleId = :vhid AND Status IN (0, 1) ORDER BY id DESC LIMIT 5");
+    $resStmt->execute(array(':vhid' => $vhid));
+    $reservedRanges = $resStmt->fetchAll(PDO::FETCH_OBJ);
 ?>
 
 <!-- Vehicle Gallery -->
@@ -171,8 +179,11 @@ $pageTitle = $vehicle ? ($vehicle->BrandName . ' ' . $vehicle->VehiclesTitle . '
     <?php } elseif ($bookingSuccess !== '') { ?>
       <div class="ryde-alert success">
         <i class="fa fa-check-circle"></i> <?php echo e($bookingSuccess); ?>
-        <div style="margin-top:8px;">
+        <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
           <a href="my-booking.php" class="btn ryde-btn-sm">View My Bookings</a>
+          <?php if ($createdBookingId > 0) { ?>
+            <a href="booking-invoice.php?id=<?php echo $createdBookingId; ?>" class="btn outline ryde-btn-sm"><i class="fa fa-file-text-o"></i> View GST Invoice</a>
+          <?php } ?>
         </div>
       </div>
     <?php } ?>
@@ -271,6 +282,16 @@ $pageTitle = $vehicle ? ($vehicle->BrandName . ' ' . $vehicle->VehiclesTitle . '
           <div class="widget_heading" style="margin-bottom:16px;">
             <h5><i class="fa fa-calendar-check-o" aria-hidden="true"></i> Book This Car</h5>
           </div>
+          <?php if (!empty($reservedRanges)) { ?>
+            <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:10px 12px; margin-bottom:14px; font-size:12px; color:#92400e;">
+              <strong><i class="fa fa-info-circle"></i> Upcoming Reserved Dates:</strong>
+              <ul style="margin:4px 0 0 16px; padding:0;">
+                <?php foreach ($reservedRanges as $rr) { ?>
+                  <li style="font-size:12px; margin:0; line-height:1.5;"><?php echo e($rr->FromDate); ?> to <?php echo e($rr->ToDate); ?> (<?php echo (int)$rr->Status === 1 ? 'Confirmed' : 'Pending'; ?>)</li>
+                <?php } ?>
+              </ul>
+            </div>
+          <?php } ?>
           <form method="post" id="rydeBookingForm">
             <div class="form-group">
               <label style="font-size:12px; font-weight:700; color:#475569;">Pickup Hub City</label>

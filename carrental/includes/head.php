@@ -7,6 +7,12 @@ $metaDesc = isset($pageDescription) && $pageDescription !== '' ? $pageDescriptio
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="keywords" content="Indian car rental, self drive cars India, Ryde India, rent Swift, Thar, Creta, Innova, Nexon EV">
 <meta name="description" content="<?php echo e($metaDesc); ?>">
+<meta name="theme-color" content="#0b1120">
+<meta property="og:type" content="website">
+<meta property="og:title" content="<?php echo e($docTitle); ?>">
+<meta property="og:description" content="<?php echo e($metaDesc); ?>">
+<meta property="og:image" content="admin/img/vehicleimages/mahindra-thar.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <title><?php echo e($docTitle); ?></title>
 <link rel="stylesheet" href="assets/css/bootstrap.min.css" type="text/css">
 <link rel="stylesheet" href="assets/css/style.css" type="text/css">
