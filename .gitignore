@@ -10,6 +10,7 @@ desktop.ini
 *.log
 .env
 .env.local
+carrental/includes/config.local.php
 
 # Temporary / Upload backups
 carrental/admin/img/vehicleimages/*.tmp
