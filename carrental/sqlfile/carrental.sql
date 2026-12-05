@@ -173,7 +173,7 @@ CREATE TABLE `tblcontactusinfo` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO `tblcontactusinfo` (`id`, `Address`, `EmailId`, `ContactNo`) VALUES
-(1, '#42, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038, India', 'support@rydeindia.in', '+91 80 4123 8900');
+(1, 'Haldwani, Uttarakhand, India', 'mohitmbhatt22@gmail.com', '+91 9458162649');
 
 -- --------------------------------------------------------
 -- Table structure for table `tblcontactusquery`

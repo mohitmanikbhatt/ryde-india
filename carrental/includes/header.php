@@ -1,6 +1,6 @@
 <?php
-$contactEmail = 'support@rydeindia.in';
-$contactPhone = '+91 80 4123 8900';
+$contactEmail = 'mohitmbhatt22@gmail.com';
+$contactPhone = '+91 9458162649';
 try {
     $cStmt = $dbh->query("SELECT EmailId, ContactNo FROM tblcontactusinfo LIMIT 1");
     $cRow = $cStmt ? $cStmt->fetch(PDO::FETCH_OBJ) : null;

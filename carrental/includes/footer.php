@@ -31,7 +31,11 @@ if (isset($_POST['emailsubscibe'])) {
         <div class="col-md-4 col-sm-6">
           <h6>Ryde India</h6>
           <p style="color:#94a3b8; font-size:13.5px; line-height:1.7;">
-            Pan-India self-drive &amp; chauffeur-driven car rentals. Every vehicle is FASTag enabled, GPS-tracked, and sanitized prior to handover with transparent INR (₹) pricing.
+            Pan-India self-drive &amp; chauffeur-driven car rentals. Built by <strong>Mohit Manik Bhatt</strong> (Haldwani, Uttarakhand) with transparent INR (₹) pricing.
+          </p>
+          <p style="color:#cbd5e1; font-size:13px; margin-bottom:0;">
+            <i class="fa fa-phone" style="color:#fb7185;"></i> +91 9458162649 &nbsp;&bull;&nbsp;
+            <i class="fa fa-envelope" style="color:#fb7185;"></i> mohitmbhatt22@gmail.com
           </p>
         </div>
 
@@ -75,12 +79,12 @@ if (isset($_POST['emailsubscibe'])) {
       <div class="row">
         <div class="col-md-6 col-md-push-6 text-right">
           <div class="footer_widget">
-            <p>Connect with Us:</p>
+            <p>Connect with Mohit:</p>
             <ul>
-              <li><a href="#top" aria-label="Facebook"><i class="fa fa-facebook-square" aria-hidden="true"></i></a></li>
-              <li><a href="#top" aria-label="Twitter"><i class="fa fa-twitter-square" aria-hidden="true"></i></a></li>
-              <li><a href="#top" aria-label="LinkedIn"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a></li>
-              <li><a href="#top" aria-label="Instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>
+              <li><a href="https://www.linkedin.com/in/mohitmanikbhatt" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a></li>
+              <li><a href="https://github.com/mohitmanikbhatt" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fa fa-github-square" aria-hidden="true"></i></a></li>
+              <li><a href="https://web.mybharat.gov.in/youth-publicprofile/details/mohitmanikbhatt" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" title="Portfolio"><i class="fa fa-globe" aria-hidden="true"></i></a></li>
+              <li><a href="mailto:mohitmbhatt22@gmail.com" aria-label="Email" title="Email"><i class="fa fa-envelope-square" aria-hidden="true"></i></a></li>
             </ul>
           </div>
         </div>

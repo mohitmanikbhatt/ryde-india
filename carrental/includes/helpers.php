@@ -281,6 +281,13 @@ if (!function_exists('ensureRydeSchema')) {
                     ADD COLUMN DrivingLicenseNo varchar(40) DEFAULT NULL AFTER Country,
                     ADD COLUMN State varchar(80) DEFAULT NULL AFTER City");
             }
+
+            // Replace legacy placeholder contact row with owner contact info once
+            $dbh->exec("UPDATE tblcontactusinfo
+                SET Address = 'Haldwani, Uttarakhand, India',
+                    EmailId = 'mohitmbhatt22@gmail.com',
+                    ContactNo = '+91 9458162649'
+                WHERE EmailId = 'support@rydeindia.in'");
         } catch (Exception $ex) {
             // Silently ignore if tables don't exist yet before SQL import
         }

@@ -86,9 +86,9 @@ $ref = !empty($inv->BookingNumber) ? $inv->BookingNumber : ('RYDE-' . str_pad((s
     <div>
       <div class="ryde-brand-name" style="font-size:26px;">RYDE<span>INDIA</span></div>
       <div style="font-size:12.5px; color:#475569; margin-top:4px;">
-        Ryde India Mobility Pvt. Ltd.<br>
-        #42, 100 Feet Road, Indiranagar, Bengaluru 560038<br>
-        GSTIN: <strong>29AABCR8912K1Z5</strong> &bull; SAC: 996601
+        Ryde India &bull; Managed by Mohit Manik Bhatt<br>
+        Haldwani, Uttarakhand, India &bull; +91 9458162649<br>
+        Email: mohitmbhatt22@gmail.com &bull; SAC: 996601
       </div>
     </div>
     <div style="text-align:right;">

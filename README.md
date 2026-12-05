@@ -2,7 +2,9 @@
 
 A modern, responsive Indian car rental web application built with **PHP (PDO)**, **MySQL**, **Bootstrap 3**, and a custom **CSS3 + Vanilla JS** motion system. Designed for transparent **INR (`₹`)** billing, city-hub filtering across India, live fare & GST calculation, printable GST tax invoices, and an analytics-backed Admin Console.
 
-> **Author:** Mohit Manik Bhatt  
+> **Author:** Mohit Manik Bhatt (Haldwani, Uttarakhand, India)  
+> **Contact:** mohitmbhatt22@gmail.com &bull; +91 9458162649  
+> **Links:** [LinkedIn](https://www.linkedin.com/in/mohitmanikbhatt) &bull; [GitHub](https://github.com/mohitmanikbhatt) &bull; [Portfolio](https://web.mybharat.gov.in/youth-publicprofile/details/mohitmanikbhatt)  
 > **License:** [MIT License](LICENSE)
 
 ---
